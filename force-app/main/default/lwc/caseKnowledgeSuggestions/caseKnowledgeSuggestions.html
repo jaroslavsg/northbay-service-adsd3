@@ -1,0 +1,74 @@
+<template>
+    <lightning-card title={labels.TITLE} icon-name="standard:knowledge">
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading"
+                    size="small"
+                ></lightning-spinner>
+            </template>
+            <template lwc:if={error}>
+                <div class="slds-text-color_error" role="alert" data-id="error">
+                    {labels.ERROR_TITLE}: {error}
+                </div>
+            </template>
+            <template lwc:if={isEmpty}>
+                <p class="slds-text-color_weak" data-id="empty">
+                    {labels.EMPTY}
+                </p>
+            </template>
+            <ul class="slds-has-dividers_bottom-space">
+                <template for:each={articles} for:item="article">
+                    <li key={article.id} class="slds-item" data-id="article">
+                        <div
+                            class="slds-grid slds-grid_align-spread slds-grid_vertical-align-start"
+                        >
+                            <div class="slds-col slds-var-p-right_x-small">
+                                <a
+                                    href="#"
+                                    onclick={handleOpen}
+                                    data-article-id={article.id}
+                                    class="slds-text-link"
+                                    >{article.title}</a
+                                >
+                                <template lwc:if={article.sameCategory}>
+                                    <lightning-badge
+                                        label={labels.SAME_CATEGORY}
+                                        class="slds-var-m-left_xx-small"
+                                    ></lightning-badge>
+                                </template>
+                                <p
+                                    class="slds-text-body_small slds-text-color_weak slds-line-clamp_small"
+                                >
+                                    {article.summary}
+                                </p>
+                            </div>
+                            <div class="slds-col slds-no-flex">
+                                <template lwc:if={article.attached}>
+                                    <lightning-icon
+                                        icon-name="utility:check"
+                                        size="x-small"
+                                        alternative-text={labels.ATTACHED}
+                                        title={labels.ATTACHED}
+                                        data-id="attached"
+                                    ></lightning-icon>
+                                </template>
+                                <template lwc:else>
+                                    <lightning-button-icon
+                                        icon-name="utility:attach"
+                                        size="small"
+                                        alternative-text={labels.ATTACH}
+                                        title={labels.ATTACH}
+                                        onclick={handleAttach}
+                                        data-knowledge-article-id={article.knowledgeArticleId}
+                                        data-id="attach"
+                                    ></lightning-button-icon>
+                                </template>
+                            </div>
+                        </div>
+                    </li>
+                </template>
+            </ul>
+        </div>
+    </lightning-card>
+</template>

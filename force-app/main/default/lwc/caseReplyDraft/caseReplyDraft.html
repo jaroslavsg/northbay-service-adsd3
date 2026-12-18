@@ -1,0 +1,56 @@
+<template>
+    <lightning-card title={labels.TITLE} icon-name="standard:email">
+        <lightning-button
+            slot="actions"
+            label={generateLabel}
+            icon-name="utility:einstein"
+            onclick={handleGenerate}
+            disabled={isWorking}
+            data-id="generate"
+        ></lightning-button>
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={isWorking}>
+                <lightning-spinner
+                    alternative-text="Loading"
+                    size="small"
+                ></lightning-spinner>
+            </template>
+            <template lwc:if={error}>
+                <div class="slds-text-color_error" role="alert" data-id="error">
+                    {labels.ERROR_TITLE}: {error}
+                </div>
+            </template>
+            <template lwc:if={hasDraft}>
+                <lightning-input-rich-text
+                    label={labels.TITLE}
+                    label-visible="false"
+                    value={draft}
+                    onchange={handleChange}
+                    formats="bold, italic, underline, list, link"
+                    data-id="editor"
+                ></lightning-input-rich-text>
+                <div
+                    class="slds-var-m-top_small slds-grid slds-grid_align-spread slds-grid_vertical-align-center"
+                >
+                    <p
+                        class="slds-text-body_small slds-text-color_weak slds-var-p-right_small"
+                        data-id="hint"
+                    >
+                        {labels.HINT}
+                    </p>
+                    <lightning-button
+                        label={labels.SAVE}
+                        onclick={handleSave}
+                        disabled={isSaveDisabled}
+                        data-id="save"
+                    ></lightning-button>
+                </div>
+            </template>
+            <template lwc:else>
+                <p class="slds-text-color_weak" data-id="empty">
+                    {labels.EMPTY}
+                </p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

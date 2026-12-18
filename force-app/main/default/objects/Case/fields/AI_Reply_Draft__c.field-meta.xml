@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AI_Reply_Draft__c</fullName>
+    <description>Latest reply to the customer drafted by AI on the case page (NB3-15). Used as the body of the "Reply with AI Draft" email action. Never sent automatically.</description>
+    <inlineHelpText>Reply drafted by AI. Review and edit it before you send it with Reply with AI Draft.</inlineHelpText>
+    <label>AI Reply Draft</label>
+    <length>32000</length>
+    <trackHistory>false</trackHistory>
+    <type>Html</type>
+    <visibleLines>15</visibleLines>
+</CustomField>

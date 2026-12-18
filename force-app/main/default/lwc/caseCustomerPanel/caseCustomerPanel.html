@@ -1,0 +1,120 @@
+<template>
+    <lightning-card title={labels.TITLE} icon-name="standard:person_account">
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading"
+                    size="small"
+                ></lightning-spinner>
+            </template>
+            <template lwc:if={error}>
+                <div class="slds-text-color_error" role="alert" data-id="error">
+                    {labels.ERROR_TITLE}: {error}
+                </div>
+            </template>
+            <template lwc:if={matchNeeded}>
+                <div
+                    class="slds-notify slds-notify_alert slds-alert_warning slds-var-m-bottom_small"
+                    role="alert"
+                    data-id="match-needed"
+                >
+                    <span class="slds-assistive-text">warning</span>
+                    <p>{labels.MATCH_NEEDED}</p>
+                </div>
+                <lightning-button
+                    label={labels.CHOOSE}
+                    onclick={handleChooseCustomer}
+                    data-id="choose"
+                    class="slds-var-m-bottom_small"
+                ></lightning-button>
+            </template>
+            <template lwc:if={showNoCustomer}>
+                <p class="slds-text-color_weak" data-id="no-customer">
+                    {labels.NONE}
+                </p>
+            </template>
+            <template lwc:if={hasCustomer}>
+                <div class="slds-var-m-bottom_small">
+                    <a
+                        href="#"
+                        onclick={handleOpenCustomer}
+                        class="slds-text-heading_small"
+                        data-id="name"
+                        >{snapshot.name}</a
+                    >
+                    <template lwc:if={snapshot.isVip}>
+                        <lightning-badge
+                            label={labels.VIP}
+                            class="slds-badge_inverse slds-var-m-left_x-small"
+                            icon-name="utility:favorite"
+                            data-id="vip"
+                        ></lightning-badge>
+                    </template>
+                </div>
+                <dl>
+                    <div class="slds-grid slds-var-p-vertical_xxx-small">
+                        <dt
+                            class="slds-size_2-of-5 slds-text-color_weak slds-var-p-right_x-small"
+                        >
+                            {labels.CUSTOMER_NUMBER}
+                        </dt>
+                        <dd class="slds-size_3-of-5 slds-truncate">
+                            <span data-id="customer-number"
+                                >{snapshot.customerNumber}</span
+                            >
+                        </dd>
+                    </div>
+                    <div class="slds-grid slds-var-p-vertical_xxx-small">
+                        <dt
+                            class="slds-size_2-of-5 slds-text-color_weak slds-var-p-right_x-small"
+                        >
+                            {labels.EMAIL}
+                        </dt>
+                        <dd class="slds-size_3-of-5 slds-truncate">
+                            <lightning-formatted-email
+                                value={snapshot.email}
+                                data-id="email"
+                            ></lightning-formatted-email>
+                        </dd>
+                    </div>
+                    <div class="slds-grid slds-var-p-vertical_xxx-small">
+                        <dt
+                            class="slds-size_2-of-5 slds-text-color_weak slds-var-p-right_x-small"
+                        >
+                            {labels.PHONE}
+                        </dt>
+                        <dd class="slds-size_3-of-5 slds-truncate">
+                            <lightning-formatted-phone
+                                value={snapshot.phone}
+                            ></lightning-formatted-phone>
+                        </dd>
+                    </div>
+                    <div class="slds-grid slds-var-p-vertical_xxx-small">
+                        <dt
+                            class="slds-size_2-of-5 slds-text-color_weak slds-var-p-right_x-small"
+                        >
+                            {labels.OPEN_CASES}
+                        </dt>
+                        <dd class="slds-size_3-of-5 slds-truncate">
+                            <span data-id="open-cases"
+                                >{snapshot.openCases}</span
+                            >
+                        </dd>
+                    </div>
+                    <div class="slds-grid slds-var-p-vertical_xxx-small">
+                        <dt
+                            class="slds-size_2-of-5 slds-text-color_weak slds-var-p-right_x-small"
+                        >
+                            {labels.TOTAL_CASES}
+                        </dt>
+                        <dd class="slds-size_3-of-5 slds-truncate">
+                            <span data-id="total-cases"
+                                >{snapshot.totalCases}</span
+                            >
+                        </dd>
+                    </div>
+                </dl>
+            </template>
+        </div>
+    </lightning-card>
+</template>

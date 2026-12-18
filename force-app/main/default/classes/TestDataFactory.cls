@@ -147,4 +147,47 @@ public class TestDataFactory {
             Case.SObjectType.getDescribe().getKeyPrefix() + suffix
         );
     }
+
+    /**
+     * Creates and publishes a knowledge article (FAQ).
+     * @param title article title (also used for the URL Name)
+     * @param category Service Category value
+     * @return the published article version with KnowledgeArticleId
+     */
+    public static Knowledge__kav createPublishedArticle(
+        String title,
+        String category
+    ) {
+        Knowledge__kav draft = new Knowledge__kav(
+            Title = title,
+            UrlName = 'test-' +
+                title.toLowerCase().replaceAll('[^a-z0-9]+', '-') +
+                '-' +
+                String.valueOf(Crypto.getRandomInteger()).replace('-', ''),
+            Summary = 'Summary of ' + title,
+            Answer__c = '<p>Answer for ' + title + '</p>',
+            Category__c = category,
+            Language = 'en_US',
+            RecordTypeId = Schema.SObjectType.Knowledge__kav.getRecordTypeInfosByDeveloperName()
+                .get('FAQ')
+                .getRecordTypeId()
+        );
+        insert draft;
+        draft = [
+            SELECT Id, KnowledgeArticleId
+            FROM Knowledge__kav
+            WHERE Id = :draft.Id
+        ];
+        KbManagement.PublishingService.publishArticle(
+            draft.KnowledgeArticleId,
+            true
+        );
+        return [
+            SELECT Id, KnowledgeArticleId, Title, Category__c, PublishStatus
+            FROM Knowledge__kav
+            WHERE
+                KnowledgeArticleId = :draft.KnowledgeArticleId
+                AND PublishStatus = 'Online'
+        ];
+    }
 }
