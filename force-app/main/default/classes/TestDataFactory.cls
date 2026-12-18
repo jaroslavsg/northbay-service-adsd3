@@ -127,4 +127,17 @@ public class TestDataFactory {
             PermissionSetId = ps.Id
         );
     }
+
+    /**
+     * Builds a syntactically valid Case ID that doesn't exist (for tests that
+     * only count jobs).
+     * @param index number to make the ID unique
+     * @return a fake Case ID
+     */
+    public static Id fakeCaseId(Integer index) {
+        String suffix = String.valueOf(index + 1).leftPad(12, '0');
+        return Id.valueOf(
+            Case.SObjectType.getDescribe().getKeyPrefix() + suffix
+        );
+    }
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AI_Summary__c</fullName>
+    <description>Short summary of the request written by AI triage when the case is created (NB3-13), so agents don't have to read the full message first.</description>
+    <inlineHelpText>A 2 to 4 sentence summary of the request, written by AI. Check the original message before acting.</inlineHelpText>
+    <label>AI Summary</label>
+    <length>5000</length>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

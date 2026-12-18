@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AI_Sentiment__c</fullName>
+    <description>How the customer feels, set by AI triage when the case is created (NB3-13). Used for routing to the Complaints queue. Agents can correct it.</description>
+    <inlineHelpText>The customer's mood as read by AI from the request.</inlineHelpText>
+    <label>AI Sentiment</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Positive</fullName>
+                <default>false</default>
+                <label>Positive</label>
+            </value>
+            <value>
+                <fullName>Neutral</fullName>
+                <default>false</default>
+                <label>Neutral</label>
+            </value>
+            <value>
+                <fullName>Negative</fullName>
+                <default>false</default>
+                <label>Negative</label>
+            </value>
+            <value>
+                <fullName>Very Negative</fullName>
+                <default>false</default>
+                <label>Very Negative</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

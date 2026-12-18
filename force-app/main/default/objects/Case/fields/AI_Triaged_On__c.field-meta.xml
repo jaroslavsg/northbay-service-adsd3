@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AI_Triaged_On__c</fullName>
+    <description>When AI triage last ran for the case (NB3-13). Set by automation only.</description>
+    <inlineHelpText>When AI last classified this case.</inlineHelpText>
+    <label>AI Triaged On</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>DateTime</type>
+</CustomField>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Order and Delivery</fullName>
+        <default>false</default>
+        <label>Order and Delivery</label>
+    </customValue>
+    <customValue>
+        <fullName>Returns and Refunds</fullName>
+        <default>false</default>
+        <label>Returns and Refunds</label>
+    </customValue>
+    <customValue>
+        <fullName>Billing and Payment</fullName>
+        <default>false</default>
+        <label>Billing and Payment</label>
+    </customValue>
+    <customValue>
+        <fullName>Product Issue</fullName>
+        <default>false</default>
+        <label>Product Issue</label>
+    </customValue>
+    <customValue>
+        <fullName>Account and Profile</fullName>
+        <default>false</default>
+        <label>Account and Profile</label>
+    </customValue>
+    <customValue>
+        <fullName>Complaint</fullName>
+        <default>false</default>
+        <label>Complaint</label>
+    </customValue>
+    <customValue>
+        <fullName>General Inquiry</fullName>
+        <default>false</default>
+        <label>General Inquiry</label>
+    </customValue>
+    <description>Service request categories shared by Case (AI Category) and Knowledge (Category), so cases and articles use the same topics. Used by AI triage (NB3-13).</description>
+    <masterLabel>Service Category</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>
