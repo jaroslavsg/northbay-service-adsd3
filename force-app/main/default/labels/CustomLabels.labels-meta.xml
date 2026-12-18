@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Case_AI_Category</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case AI Category</shortDescription>
+        <value>Category</value>
+    </labels>
+    <labels>
+        <fullName>Case_AI_Failed</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case AI Failed</shortDescription>
+        <value>AI could not classify this case.</value>
+    </labels>
+    <labels>
+        <fullName>Case_AI_Pending</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case AI Pending</shortDescription>
+        <value>AI is reading this case. The insights appear in a moment.</value>
+    </labels>
+    <labels>
+        <fullName>Case_AI_Priority</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case AI Priority</shortDescription>
+        <value>Priority</value>
+    </labels>
+    <labels>
+        <fullName>Case_AI_Rerun</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case AI Rerun</shortDescription>
+        <value>Re-run AI</value>
+    </labels>
+    <labels>
+        <fullName>Case_AI_Rerun_Done</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case AI Rerun Done</shortDescription>
+        <value>AI insights updated.</value>
+    </labels>
+    <labels>
+        <fullName>Case_AI_Sentiment</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case AI Sentiment</shortDescription>
+        <value>Sentiment</value>
+    </labels>
+    <labels>
+        <fullName>Case_AI_Summary</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case AI Summary</shortDescription>
+        <value>Summary</value>
+    </labels>
+    <labels>
+        <fullName>Case_AI_Title</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case AI Title</shortDescription>
+        <value>AI insights</value>
+    </labels>
+    <labels>
+        <fullName>Case_AI_Triaged_On</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case AI Triaged On</shortDescription>
+        <value>Triaged</value>
+    </labels>
+    <labels>
+        <fullName>Case_Assist_Error_AI_Unavailable</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Assist Error AI Unavailable</shortDescription>
+        <value>AI is not available right now. Try again in a moment or write the reply yourself.</value>
+    </labels>
+    <labels>
+        <fullName>Case_Assist_Error_Invalid_Article</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Assist Error Invalid Article</shortDescription>
+        <value>Choose a valid knowledge article.</value>
+    </labels>
+    <labels>
+        <fullName>Case_Assist_Error_Invalid_Case</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Assist Error Invalid Case</shortDescription>
+        <value>The case could not be found or you don&apos;t have access to it.</value>
+    </labels>
+    <labels>
+        <fullName>Case_Assist_Error_Title</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Assist Error Title</shortDescription>
+        <value>Something went wrong</value>
+    </labels>
+    <labels>
+        <fullName>Case_Customer_Choose</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Customer Choose</shortDescription>
+        <value>Choose customer</value>
+    </labels>
+    <labels>
+        <fullName>Case_Customer_Email</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Customer Email</shortDescription>
+        <value>Email</value>
+    </labels>
+    <labels>
+        <fullName>Case_Customer_Match_Needed</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Customer Match Needed</shortDescription>
+        <value>More than one customer has this email address. Choose the right customer for this case.</value>
+    </labels>
+    <labels>
+        <fullName>Case_Customer_None</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Customer None</shortDescription>
+        <value>No customer is linked to this case yet.</value>
+    </labels>
+    <labels>
+        <fullName>Case_Customer_Number</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Customer Number</shortDescription>
+        <value>Customer number</value>
+    </labels>
+    <labels>
+        <fullName>Case_Customer_Open_Cases</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Customer Open Cases</shortDescription>
+        <value>Open cases</value>
+    </labels>
+    <labels>
+        <fullName>Case_Customer_Phone</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Customer Phone</shortDescription>
+        <value>Phone</value>
+    </labels>
+    <labels>
+        <fullName>Case_Customer_Title</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Customer Title</shortDescription>
+        <value>Customer</value>
+    </labels>
+    <labels>
+        <fullName>Case_Customer_Total_Cases</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Customer Total Cases</shortDescription>
+        <value>All cases</value>
+    </labels>
+    <labels>
+        <fullName>Case_Customer_Vip</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Customer Vip</shortDescription>
+        <value>VIP</value>
+    </labels>
+    <labels>
+        <fullName>Case_KB_Attach</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case KB Attach</shortDescription>
+        <value>Attach</value>
+    </labels>
+    <labels>
+        <fullName>Case_KB_Attach_Done</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case KB Attach Done</shortDescription>
+        <value>Article attached to the case.</value>
+    </labels>
+    <labels>
+        <fullName>Case_KB_Attached</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case KB Attached</shortDescription>
+        <value>Attached</value>
+    </labels>
+    <labels>
+        <fullName>Case_KB_Empty</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case KB Empty</shortDescription>
+        <value>No matching articles found. Search Knowledge or capture a new article when you close the case.</value>
+    </labels>
+    <labels>
+        <fullName>Case_KB_Same_Category</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case KB Same Category</shortDescription>
+        <value>Same category</value>
+    </labels>
+    <labels>
+        <fullName>Case_KB_Title</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case KB Title</shortDescription>
+        <value>Suggested articles</value>
+    </labels>
+    <labels>
+        <fullName>Case_Reply_Empty</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Reply Empty</shortDescription>
+        <value>Generate a reply drafted by AI from this case and the suggested articles.</value>
+    </labels>
+    <labels>
+        <fullName>Case_Reply_Generate</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Reply Generate</shortDescription>
+        <value>Generate reply</value>
+    </labels>
+    <labels>
+        <fullName>Case_Reply_Hint</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Reply Hint</shortDescription>
+        <value>Review the draft, then use Reply with AI Draft to open the email with this text. Nothing is sent until you click Send.</value>
+    </labels>
+    <labels>
+        <fullName>Case_Reply_Regenerate</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Reply Regenerate</shortDescription>
+        <value>Generate again</value>
+    </labels>
+    <labels>
+        <fullName>Case_Reply_Save</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Reply Save</shortDescription>
+        <value>Save draft</value>
+    </labels>
+    <labels>
+        <fullName>Case_Reply_Saved</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Reply Saved</shortDescription>
+        <value>Draft saved.</value>
+    </labels>
+    <labels>
+        <fullName>Case_Reply_Title</fullName>
+        <categories>NB3 case page</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Reply Title</shortDescription>
+        <value>Reply draft</value>
+    </labels>
+</CustomLabels>

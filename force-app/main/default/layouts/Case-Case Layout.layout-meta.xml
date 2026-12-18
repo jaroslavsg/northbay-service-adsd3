@@ -277,6 +277,12 @@
     </layoutSections>
     <quickActionList>
         <quickActionListItems>
+            <quickActionName>Case.Reply_With_AI_Draft</quickActionName>
+        </quickActionListItems>
+        <quickActionListItems>
+            <quickActionName>Case.SendEmail</quickActionName>
+        </quickActionListItems>
+        <quickActionListItems>
             <quickActionName>FeedItem.TextPost</quickActionName>
         </quickActionListItems>
         <quickActionListItems>

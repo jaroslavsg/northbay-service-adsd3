@@ -1,0 +1,96 @@
+<template>
+    <lightning-card title={labels.TITLE} icon-name="utility:einstein">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text={labels.RERUN}
+            title={labels.RERUN}
+            onclick={handleRerun}
+            disabled={isRunning}
+            data-id="rerun"
+        ></lightning-button-icon>
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading"
+                    size="small"
+                ></lightning-spinner>
+            </template>
+            <template lwc:if={isRunning}>
+                <lightning-spinner
+                    alternative-text="Loading"
+                    size="small"
+                ></lightning-spinner>
+            </template>
+            <template lwc:if={error}>
+                <div class="slds-text-color_error" role="alert" data-id="error">
+                    {labels.ERROR_TITLE}: {error}
+                </div>
+            </template>
+            <template lwc:if={isPending}>
+                <p class="slds-text-color_weak" data-id="pending">
+                    {labels.PENDING}
+                </p>
+            </template>
+            <template lwc:if={isFailed}>
+                <div
+                    class="slds-text-color_error slds-var-m-bottom_small"
+                    role="alert"
+                    data-id="failed"
+                >
+                    {labels.FAILED}
+                    <span class="slds-text-color_weak">{triageError}</span>
+                </div>
+            </template>
+            <template lwc:if={hasResult}>
+                <div class="slds-var-m-bottom_small">
+                    <span class="slds-text-color_weak slds-var-m-right_xx-small"
+                        >{labels.CATEGORY}</span
+                    >
+                    <lightning-badge
+                        label={category}
+                        data-id="category"
+                    ></lightning-badge>
+                    <span
+                        class="slds-text-color_weak slds-var-m-left_small slds-var-m-right_xx-small"
+                        >{labels.SENTIMENT}</span
+                    >
+                    <lightning-badge
+                        label={sentiment}
+                        class={sentimentClass}
+                        data-id="sentiment"
+                    ></lightning-badge>
+                    <span
+                        class="slds-text-color_weak slds-var-m-left_small slds-var-m-right_xx-small"
+                        >{labels.PRIORITY}</span
+                    >
+                    <lightning-badge
+                        label={priority}
+                        class={priorityClass}
+                        data-id="priority"
+                    ></lightning-badge>
+                </div>
+                <p class="slds-text-title slds-var-m-bottom_xx-small">
+                    {labels.SUMMARY}
+                </p>
+                <p class="slds-var-m-bottom_small" data-id="summary">
+                    {summary}
+                </p>
+            </template>
+            <template lwc:if={triagedOn}>
+                <p class="slds-text-body_small slds-text-color_weak">
+                    {labels.TRIAGED_ON}
+                    <lightning-formatted-date-time
+                        value={triagedOn}
+                        year="numeric"
+                        month="short"
+                        day="numeric"
+                        hour="2-digit"
+                        minute="2-digit"
+                        class="slds-var-m-left_xx-small"
+                    ></lightning-formatted-date-time>
+                </p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
