@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source_Case__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Case the article was written from (NB3-14), set when an agent captures missing knowledge in the guided close wizard (NB3-16).</description>
+    <inlineHelpText>The case this article was written from.</inlineHelpText>
+    <label>Source Case</label>
+    <referenceTo>Case</referenceTo>
+    <relationshipLabel>Knowledge Articles</relationshipLabel>
+    <relationshipName>Knowledge_Articles</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>
