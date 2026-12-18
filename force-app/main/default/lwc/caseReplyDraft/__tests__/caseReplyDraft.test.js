@@ -11,9 +11,9 @@ jest.mock(
 );
 
 // Waits for pending promises and re-rendering in tests
-// eslint-disable-next-line @lwc/lwc/no-async-operation
 const flush = () =>
     new Promise((resolve) => {
+        // eslint-disable-next-line @lwc/lwc/no-async-operation
         setTimeout(resolve, 0);
     });
 
