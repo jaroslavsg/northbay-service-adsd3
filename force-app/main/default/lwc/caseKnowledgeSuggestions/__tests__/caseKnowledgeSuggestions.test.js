@@ -43,7 +43,10 @@ const ARTICLES = [
 
 // Waits for pending promises and re-rendering in tests
 // eslint-disable-next-line @lwc/lwc/no-async-operation
-const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+const flush = () =>
+    new Promise((resolve) => {
+        setTimeout(resolve, 0);
+    });
 
 function createComponent() {
     const element = createElement("c-case-knowledge-suggestions", {
