@@ -39,6 +39,10 @@
         <members>Case.Legacy_Case_Number__c</members>
         <members>Case.Resolution_Code__c</members>
         <members>Contact.VIP__c</members>
+        <members>Knowledge__kav.Answer__c</members>
+        <members>Knowledge__kav.Category__c</members>
+        <members>Knowledge__kav.Is_AI_Generated__c</members>
+        <members>Knowledge__kav.Source_Case__c</members>
         <name>CustomField</name>
     </types>
     <types>
@@ -73,6 +77,7 @@
     </types>
     <types>
         <members>Case-Case Layout</members>
+        <members>Knowledge__kav-Knowledge Layout</members>
         <members>PersonAccount-Person Account Layout</members>
         <name>Layout</name>
     </types>
@@ -81,6 +86,7 @@
         <name>ListView</name>
     </types>
     <types>
+        <members>Knowledge_Manager</members>
         <members>Service_Agent</members>
         <name>PermissionSet</name>
     </types>
@@ -95,6 +101,8 @@
     </types>
     <types>
         <members>Account.Business_Account</members>
+        <members>Knowledge__kav.FAQ</members>
+        <members>Knowledge__kav.How_To</members>
         <name>RecordType</name>
     </types>
     <types>

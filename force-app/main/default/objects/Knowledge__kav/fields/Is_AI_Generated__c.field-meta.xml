@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_AI_Generated__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Checked when the first draft of the article was written by AI (NB3-14, NB3-16). The team lead reviews such drafts before publishing.</description>
+    <inlineHelpText>The first draft was written by AI. Review the text before publishing.</inlineHelpText>
+    <label>AI Generated</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

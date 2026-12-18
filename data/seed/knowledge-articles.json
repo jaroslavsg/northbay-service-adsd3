@@ -1,0 +1,122 @@
+[
+  {
+    "urlName": "change-delivery-address",
+    "title": "How do I change the delivery address of my order?",
+    "recordType": "FAQ",
+    "category": "Order and Delivery",
+    "summary": "The delivery address can be changed until the order is packed; after that the carrier must redirect the parcel.",
+    "answer": "<p>We can change the delivery address while the order status is <b>Received</b> or <b>Processing</b>.</p><ol><li>Check the order status in the customer's order history.</li><li>If it is not packed yet, update the address and confirm the new address to the customer by email.</li><li>If it is already shipped, give the customer the tracking link so they can ask the carrier to redirect the parcel. Redirecting may take 1–2 extra working days.</li></ol><p>We can't change the address of an order that has already been delivered.</p>"
+  },
+  {
+    "urlName": "where-is-my-order",
+    "title": "Where is my order?",
+    "recordType": "FAQ",
+    "category": "Order and Delivery",
+    "summary": "Orders ship within 2 working days and arrive within 3–5 working days; use the tracking link to check progress.",
+    "answer": "<p>Orders are shipped within 2 working days and normally arrive within 3–5 working days after shipping.</p><ul><li>Send the customer the tracking link from the shipping confirmation.</li><li>If tracking has not changed for 3 working days, open a carrier inquiry and tell the customer we will update them within 2 working days.</li><li>If the parcel is lost, send a replacement or refund the order (Resolution Code: Replacement Sent or Refund Issued).</li></ul>"
+  },
+  {
+    "urlName": "cancel-an-order",
+    "title": "Can I cancel my order?",
+    "recordType": "FAQ",
+    "category": "Order and Delivery",
+    "summary": "Orders can be cancelled free of charge until they are shipped; after shipping the customer can return the items.",
+    "answer": "<p>An order can be cancelled free of charge until it is shipped. Cancel it in the order system and confirm the cancellation by email. The refund reaches the customer's payment method within 5–10 working days.</p><p>If the order has already shipped, explain that the customer can refuse the parcel or return it within 30 days (see the return policy article).</p>"
+  },
+  {
+    "urlName": "return-policy",
+    "title": "What is the return policy and how do I start a return?",
+    "recordType": "How_To",
+    "category": "Returns and Refunds",
+    "summary": "Items can be returned within 30 days of delivery in their original condition; the customer starts the return from their order history.",
+    "answer": "<p>Customers can return items within <b>30 days of delivery</b> if they are unused and in their original packaging.</p><ol><li>The customer opens their order history and chooses <i>Return items</i>.</li><li>They print the prepaid return label and drop the parcel at any carrier point.</li><li>When the return arrives, we check it and refund within 5 working days.</li></ol><p>Hygiene products and personalised items can't be returned unless they are faulty.</p>"
+  },
+  {
+    "urlName": "refund-timeline",
+    "title": "When will I get my refund?",
+    "recordType": "FAQ",
+    "category": "Returns and Refunds",
+    "summary": "Refunds are issued within 5 working days after the return arrives and take 5–10 working days to show on the customer's account.",
+    "answer": "<p>We issue the refund within 5 working days after the returned items arrive at our warehouse. Banks and card providers then need 5–10 working days to show it on the customer's statement.</p><p>If the refund is not visible after 15 working days, check the refund status in the order system and send the customer the refund reference.</p>"
+  },
+  {
+    "urlName": "damaged-or-faulty-item",
+    "title": "My item arrived damaged or doesn't work. What can I do?",
+    "recordType": "How_To",
+    "category": "Product Issue",
+    "summary": "Ask for a photo, then offer a free replacement or a full refund; the customer does not have to pay for the return.",
+    "answer": "<ol><li>Apologise and ask the customer for a photo of the damage or a short description of the fault.</li><li>Offer a free replacement or a full refund, whichever the customer prefers.</li><li>Send a prepaid return label. For items under EUR 30 the customer can keep or dispose of the item.</li><li>Close the case with Resolution Code <b>Replacement Sent</b> or <b>Refund Issued</b>.</li></ol><p>Faults that appear later are covered by the 2-year legal guarantee.</p>"
+  },
+  {
+    "urlName": "product-warranty",
+    "title": "How does the product guarantee work?",
+    "recordType": "FAQ",
+    "category": "Product Issue",
+    "summary": "All products have a 2-year legal guarantee against manufacturing faults; normal wear and misuse are not covered.",
+    "answer": "<p>All products have a <b>2-year legal guarantee</b> from the delivery date against manufacturing faults. We repair, replace or refund the product.</p><p>The guarantee does not cover normal wear, accidental damage or misuse. Ask the customer for the order number and a description or photo of the fault before deciding.</p>"
+  },
+  {
+    "urlName": "payment-failed",
+    "title": "My payment failed. What should I do?",
+    "recordType": "FAQ",
+    "category": "Billing and Payment",
+    "summary": "A failed payment does not create an order; the customer can retry with another method. Pending card holds are released by the bank within 7 days.",
+    "answer": "<p>If a payment fails, no order is created and nothing is charged. The customer can try again with another card, bank link or PayPal.</p><p>Some banks show a temporary hold for a failed payment; it disappears automatically within 7 days. If the customer sees a <i>completed</i> charge without an order, ask for the payment date and amount and check the payment report.</p>"
+  },
+  {
+    "urlName": "charged-twice",
+    "title": "I was charged twice for my order",
+    "recordType": "How_To",
+    "category": "Billing and Payment",
+    "summary": "Check the payment report; refund any duplicate charge the same day and send the customer the refund reference.",
+    "answer": "<ol><li>Ask for the order number, the payment date and the amount if they are missing.</li><li>Check the payment report. If there are two completed charges for one order, refund the duplicate the same day.</li><li>Send the customer the refund reference and explain it takes 5–10 working days to show on their statement.</li><li>If both charges are a hold and a completed payment, explain that the hold disappears within 7 days.</li></ol><p>Treat this as High priority: the customer has lost money.</p>"
+  },
+  {
+    "urlName": "invoice-request",
+    "title": "How do I get an invoice for my order?",
+    "recordType": "FAQ",
+    "category": "Billing and Payment",
+    "summary": "Invoices are emailed with the shipping confirmation and can be downloaded from the order history.",
+    "answer": "<p>The invoice is emailed with the shipping confirmation. The customer can also download it from <i>My account &gt; Orders</i>. If they need a company name or VAT number on the invoice, we can reissue it once on request.</p>"
+  },
+  {
+    "urlName": "reset-password",
+    "title": "How do I reset my account password?",
+    "recordType": "How_To",
+    "category": "Account and Profile",
+    "summary": "Customers reset their password with the Forgot password link; agents never set or send passwords.",
+    "answer": "<ol><li>Ask the customer to click <i>Forgot password</i> on the sign-in page and enter their email address.</li><li>The reset link is valid for 1 hour. Ask them to check the spam folder if it doesn't arrive.</li><li>If the email address is no longer in use, verify the customer's identity (name, address and last order number) before changing the email address.</li></ol><p>Never set, send or ask for a customer's password.</p>"
+  },
+  {
+    "urlName": "update-contact-details",
+    "title": "How do I update my email address, phone or address?",
+    "recordType": "FAQ",
+    "category": "Account and Profile",
+    "summary": "Customers update their details in My account; agents can update them after checking the customer's identity.",
+    "answer": "<p>Customers can change their email address, phone number and saved addresses in <i>My account &gt; Profile</i>. An agent can update the details on the customer's Person Account after checking the name, address and last order number. Changes don't affect orders that have already shipped.</p>"
+  },
+  {
+    "urlName": "delete-my-account",
+    "title": "How can I delete my account and personal data?",
+    "recordType": "FAQ",
+    "category": "Account and Profile",
+    "summary": "Account deletion requests are confirmed by email and completed within 30 days; order records are kept as required by law.",
+    "answer": "<p>We confirm the request by email to the address on the account and complete the deletion within 30 days. Invoices and order records are kept for the period required by accounting law. Open orders and returns must be finished first.</p>"
+  },
+  {
+    "urlName": "complaint-handling",
+    "title": "How we handle complaints",
+    "recordType": "How_To",
+    "category": "Complaint",
+    "summary": "Acknowledge within one working day, own the case until it is solved, and offer a fair remedy; escalate to the team lead if the customer is not satisfied.",
+    "answer": "<ol><li>Reply within one working day. Thank the customer, apologise for the experience and confirm what you understood.</li><li>Own the case: the same agent keeps it until it is solved.</li><li>Offer a fair remedy (replacement, refund, or a goodwill voucher of up to EUR 20 for delays caused by us).</li><li>If the customer is still not satisfied, or mentions legal action, assign the case to the team lead.</li></ol><p>Complaints are worked in the Complaints queue.</p>"
+  },
+  {
+    "urlName": "opening-hours-contact",
+    "title": "When and how can I contact customer service?",
+    "recordType": "FAQ",
+    "category": "General Inquiry",
+    "summary": "Customer service answers emails and web form requests Monday to Friday, 9:00–17:00, usually within one working day.",
+    "answer": "<p>Customers can write to us by email or through the contact form on the website at any time. We answer Monday to Friday, 9:00–17:00, usually within one working day; urgent cases within 4 hours.</p>"
+  }
+]

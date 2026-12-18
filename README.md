@@ -10,8 +10,10 @@ Salesforce org for Northbay's customer service desk: Service Cloud with Person A
 ```
 manifest/package.xml        everything this project deploys
 force-app/main/default/     metadata source
-data/seed/                  customers, closed cases and service users
+data/seed/                  customers, closed cases, service users and starter knowledge articles
 scripts/seed-data.sh        loads data/seed into an org
+scripts/seed-knowledge.sh   loads and publishes the starter knowledge articles
+web/                        Web-to-Case contact form for the website
 ```
 
 ## Prerequisites
@@ -42,6 +44,14 @@ scripts/seed-data.sh --target-org <alias> --user-suffix <suffix> --user-email <e
 The script creates the two service users (`agent1`, `lead`), assigns the `Service_Agent` permission set and both queues, then upserts the person accounts on `Customer_Number__c` and the closed cases on `Legacy_Case_Number__c`. Running it again updates the same records. `--user-suffix` keeps usernames unique, as usernames must be unique across all Salesforce orgs.
 
 To keep the original case dates, the user running the script needs the "Set Audit Fields upon Record Creation" permission.
+
+## Load starter knowledge articles
+
+```bash
+scripts/seed-knowledge.sh --target-org <alias>
+```
+
+Creates and publishes the starter articles in `data/seed/knowledge-articles.json` (NB3-14). Articles whose URL Name already exists are skipped, so running it again creates no duplicates. The running user needs the Knowledge User flag and the `Knowledge_Manager` permission set (or System Administrator). The texts are generic Northbay policies: review them before go-live.
 
 ## Tests
 

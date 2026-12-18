@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Answer__c</fullName>
+    <description>Body of the article: the answer or the steps (NB3-14). Used by the case page suggestions and the AI reply draft.</description>
+    <inlineHelpText>The full answer or the steps, written so an agent can reuse it in a reply.</inlineHelpText>
+    <label>Answer</label>
+    <length>32768</length>
+    <trackHistory>false</trackHistory>
+    <type>Html</type>
+    <visibleLines>25</visibleLines>
+</CustomField>
