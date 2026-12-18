@@ -1,0 +1,99 @@
+<!doctype html>
+<!--
+  Northbay customer contact form (Web-to-Case), NB3-12.
+  Each submission creates a Case with Origin "Web". The case is linked to the
+  customer by email address (or a new Person Account is created).
+  Before publishing, replace __ORG_ID__ with the Salesforce org ID of the target
+  org and __RETURN_URL__ with the thank-you page. See README.md.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact Northbay customer service</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        max-width: 560px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        color: #181818;
+      }
+      label {
+        display: block;
+        margin-top: 1rem;
+        font-weight: bold;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 0.5rem;
+        font-size: 1rem;
+        box-sizing: border-box;
+      }
+      button {
+        margin-top: 1.5rem;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        background: #0176d3;
+        color: #fff;
+        border: 0;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Contact customer service</h1>
+    <p>Tell us how we can help. We reply by email.</p>
+    <form
+      action="https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8"
+      method="POST"
+    >
+      <input type="hidden" name="orgid" value="__ORG_ID__" />
+      <input type="hidden" name="retURL" value="__RETURN_URL__" />
+
+      <label for="name">Your name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        maxlength="80"
+        autocomplete="name"
+        required
+      />
+
+      <label for="email">Email address</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        maxlength="80"
+        autocomplete="email"
+        required
+      />
+
+      <label for="phone">Phone (optional)</label>
+      <input
+        id="phone"
+        name="phone"
+        type="tel"
+        maxlength="40"
+        autocomplete="tel"
+      />
+
+      <label for="subject">Subject</label>
+      <input id="subject" name="subject" type="text" maxlength="80" required />
+
+      <label for="description">How can we help?</label>
+      <textarea
+        id="description"
+        name="description"
+        rows="6"
+        required
+      ></textarea>
+
+      <button type="submit">Send</button>
+    </form>
+  </body>
+</html>

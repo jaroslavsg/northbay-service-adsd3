@@ -14,6 +14,7 @@ Northbay customer service org. Customers are individuals and are stored as Perso
 | Flow | `Object_Action_Detail`, label `Object - Action Detail` | `Case_Set_VIP_Priority` |
 | Apex trigger / handler / test | `ObjectTrigger`, `ObjectTriggerHandler`, `ClassTest` | `CaseTrigger`, `CaseTriggerHandler`, `CaseTriggerHandlerTest` |
 | Permission set | Role | `Service_Agent` |
+| Custom permission | What it allows | `Bypass_Case_Automation` |
 | Queue | Team name | `General`, `Complaints` |
 | Email template | Event, in the Northbay Service folder | `Case Closed` |
 
@@ -33,10 +34,10 @@ Northbay customer service org. Customers are individuals and are stored as Perso
 
 ## Solution overview
 
-- **Intake.** Cases are created by Email-to-Case and Web-to-Case. The active case assignment rule puts every new case into the Support queue. Complaints are moved to the Complaints queue by the team.
-- **VIP customers.** Customers are flagged VIP on the person account. A Process Builder sets Priority to High when a case is created for a VIP customer.
+- **Intake.** Cases are created by Email-to-Case (routing address "Northbay Service") and Web-to-Case (form in `web/`). The active case assignment rule `Standard` puts every new case into the General queue. `CaseCustomerMatchService` (called from `CaseTriggerHandler`) links email and web cases to the Person Account with the sender's email, creates a new Person Account when there is none, and checks Customer Match Needed when several customers share the email (NB3-12).
+- **VIP customers.** Customers are flagged VIP on the person account. The before-save Flow `Case_Set_VIP_Priority` sets Priority to High when a case is created for a VIP customer.
 - **First response.** `CaseTrigger` sets First Response Due when a case is created: High priority 4 hours, Medium 8 hours, Low 24 hours.
 - **Closing.** A case can't be closed without a Resolution Code. The team sends the customer the Case Closed email.
-- **Case screen.** The team works cases in Salesforce Classic, on the Case page layout, with Resolution Code and First Response Due added in the Case Information section.
-- **Access.** Service users have the Standard User profile and get Case and Account access from the `Service_Agent` permission set. They are members of both queues.
+- **Case screen.** The team works cases in Lightning Experience on the record page `Case_Record_Page`, which shows the Case page layout fields (Resolution Code, First Response Due and Customer Match Needed in the Case Information section).
+- **Access.** Service users have the Standard User profile and get Case and Account access from the `Service_Agent` permission set. They are members of both queues. The custom permission `Bypass_Case_Automation` lets data load users skip the phase 2 case automation.
 - **History.** Customers and their closed cases were moved over from the old helpdesk; `Customer_Number__c` and `Legacy_Case_Number__c` keep the old keys. See the README for loading them into a new org.

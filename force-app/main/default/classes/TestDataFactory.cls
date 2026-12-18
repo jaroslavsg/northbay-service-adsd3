@@ -1,0 +1,130 @@
+/**
+ * Test data for Case automation tests. Creates records in memory or in the
+ * database; never relies on org data.
+ */
+@IsTest
+public class TestDataFactory {
+    private static Integer userCounter = 0;
+
+    /**
+     * Builds a Person Account (not inserted).
+     * @param firstName first name
+     * @param lastName last name
+     * @param email person email
+     * @return the Person Account
+     */
+    public static Account buildPersonAccount(
+        String firstName,
+        String lastName,
+        String email
+    ) {
+        return new Account(
+            RecordTypeId = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName()
+                .get('PersonAccount')
+                .getRecordTypeId(),
+            FirstName = firstName,
+            LastName = lastName,
+            PersonEmail = email
+        );
+    }
+
+    /**
+     * Builds a case as Email-to-Case or Web-to-Case would (not inserted).
+     * @param origin Email or Web
+     * @param suppliedName sender name
+     * @param suppliedEmail sender email
+     * @return the case
+     */
+    public static Case buildIncomingCase(
+        String origin,
+        String suppliedName,
+        String suppliedEmail
+    ) {
+        return new Case(
+            Subject = 'Where is my order?',
+            Description = 'I ordered last week and nothing has arrived.',
+            Status = 'New',
+            Priority = 'Medium',
+            Origin = origin,
+            SuppliedName = suppliedName,
+            SuppliedEmail = suppliedEmail
+        );
+    }
+
+    /**
+     * Creates an active Standard User with the given permission sets.
+     * @param permissionSetNames permission set API names to assign
+     * @return the inserted user
+     */
+    public static User createUserWithPermissionSets(
+        List<String> permissionSetNames
+    ) {
+        userCounter++;
+        Profile standardProfile = [
+            SELECT Id
+            FROM Profile
+            WHERE Name = 'Standard User'
+            LIMIT 1
+        ];
+        String unique =
+            String.valueOf(Datetime.now().getTime()) +
+            String.valueOf(userCounter);
+        User u = new User(
+            ProfileId = standardProfile.Id,
+            FirstName = 'Test',
+            LastName = 'Agent' + userCounter,
+            Alias = 'tagent' + userCounter,
+            Email = 'test.agent' + unique + '@example.com',
+            Username = 'test.agent' + unique + '@northbay.example.com',
+            TimeZoneSidKey = 'Europe/Riga',
+            LocaleSidKey = 'en_US',
+            EmailEncodingKey = 'UTF-8',
+            LanguageLocaleKey = 'en_US',
+            UserPermissionsSupportUser = true
+        );
+        insert u;
+
+        List<PermissionSetAssignment> assignments = new List<PermissionSetAssignment>();
+        for (PermissionSet ps : [
+            SELECT Id
+            FROM PermissionSet
+            WHERE Name IN :permissionSetNames
+        ]) {
+            assignments.add(
+                new PermissionSetAssignment(
+                    AssigneeId = u.Id,
+                    PermissionSetId = ps.Id
+                )
+            );
+        }
+        insert assignments;
+        return u;
+    }
+
+    /**
+     * Gives a user the Bypass Case Automation custom permission through a
+     * test-only permission set.
+     * @param userId user to assign
+     */
+    public static void grantBypassPermission(Id userId) {
+        PermissionSet ps = new PermissionSet(
+            Name = 'Test_Bypass_' + String.valueOf(Datetime.now().getTime()),
+            Label = 'Test Bypass'
+        );
+        insert ps;
+        CustomPermission bypass = [
+            SELECT Id
+            FROM CustomPermission
+            WHERE DeveloperName = 'Bypass_Case_Automation'
+            LIMIT 1
+        ];
+        insert new SetupEntityAccess(
+            ParentId = ps.Id,
+            SetupEntityId = bypass.Id
+        );
+        insert new PermissionSetAssignment(
+            AssigneeId = userId,
+            PermissionSetId = ps.Id
+        );
+    }
+}
