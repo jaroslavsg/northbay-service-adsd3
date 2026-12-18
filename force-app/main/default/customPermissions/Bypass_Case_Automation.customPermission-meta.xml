@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >Skips the phase 2 case automation (customer matching and AI triage) for data loads and integrations. Phase 1 automation is not affected. Assign only to data load or integration users.</description>
+    <isLicensed>false</isLicensed>
+    <label>Bypass Case Automation</label>
+</CustomPermission>

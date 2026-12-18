@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Customer_Match_Needed__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description
+  >Checked by customer matching when an email or web case comes from an email address that belongs to more than one Person Account, so the case could not be linked automatically. The agent links the right customer and clears the box.</description>
+    <inlineHelpText
+  >More than one customer has the sender's email address. Choose the right customer for this case, then clear this box.</inlineHelpText>
+    <label>Customer Match Needed</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>
