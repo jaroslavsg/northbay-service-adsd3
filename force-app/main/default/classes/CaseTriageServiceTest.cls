@@ -555,4 +555,29 @@ private class CaseTriageServiceTest {
             );
         }
     }
+
+    @IsTest
+    static void shouldMarkFailed_WhenResultCannotBeSaved() {
+        Case c = insertCaseOwnedBy(queueId('General'), 'Medium');
+        Case invalidResult = new Case(
+            Id = c.Id,
+            AI_Category__c = 'Not a category',
+            AI_Triage_Status__c = CaseTriageService.STATUS_COMPLETED
+        );
+
+        Test.startTest();
+        CaseTriageService.saveResults(new List<Case>{ invalidResult });
+        Test.stopTest();
+
+        Case saved = reload(c.Id);
+        Assert.areEqual(
+            CaseTriageService.STATUS_FAILED,
+            saved.AI_Triage_Status__c,
+            'A result that cannot be saved should mark the case as Failed'
+        );
+        Assert.isTrue(
+            saved.AI_Triage_Error__c.startsWith('Could not save the AI result'),
+            'The save error should be shown on the case'
+        );
+    }
 }

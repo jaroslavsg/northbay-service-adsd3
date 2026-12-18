@@ -116,8 +116,34 @@ public without sharing class CaseTriageService {
             }
             updates.add(result);
         }
-        Database.update(updates, false);
+        saveResults(updates);
         return updates;
+    }
+
+    /**
+     * Saves the triage results. Cases whose result can't be saved (for example
+     * a validation rule) are saved again as Failed with the error, so they show
+     * up in the "AI triage failed" list view instead of staying Pending.
+     * @param updates triage results
+     */
+    @TestVisible
+    private static void saveResults(List<Case> updates) {
+        List<Database.SaveResult> results = Database.update(updates, false);
+        List<Case> retries = new List<Case>();
+        for (Integer i = 0; i < results.size(); i++) {
+            if (!results[i].isSuccess()) {
+                retries.add(
+                    failed(
+                        updates[i].Id,
+                        'Could not save the AI result: ' +
+                        results[i].getErrors()[0].getMessage()
+                    )
+                );
+            }
+        }
+        if (!retries.isEmpty()) {
+            Database.update(retries, false);
+        }
     }
 
     @TestVisible
