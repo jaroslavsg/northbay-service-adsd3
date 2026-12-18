@@ -82,8 +82,6 @@ public class TestDataFactory {
             LanguageLocaleKey = 'en_US',
             UserPermissionsSupportUser = true
         );
-        insert u;
-
         List<PermissionSetAssignment> assignments = new List<PermissionSetAssignment>();
         for (PermissionSet ps : [
             SELECT Id
@@ -91,13 +89,18 @@ public class TestDataFactory {
             WHERE Name IN :permissionSetNames
         ]) {
             assignments.add(
-                new PermissionSetAssignment(
-                    AssigneeId = u.Id,
-                    PermissionSetId = ps.Id
-                )
+                new PermissionSetAssignment(PermissionSetId = ps.Id)
             );
         }
-        insert assignments;
+        // Setup records (users, permission sets) must be inserted in their own
+        // runAs context, or later business record DML fails with MIXED_DML_OPERATION.
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            insert u;
+            for (PermissionSetAssignment psa : assignments) {
+                psa.AssigneeId = u.Id;
+            }
+            insert assignments;
+        }
         return u;
     }
 
@@ -107,25 +110,29 @@ public class TestDataFactory {
      * @param userId user to assign
      */
     public static void grantBypassPermission(Id userId) {
-        PermissionSet ps = new PermissionSet(
-            Name = 'Test_Bypass_' + String.valueOf(Datetime.now().getTime()),
-            Label = 'Test Bypass'
-        );
-        insert ps;
         CustomPermission bypass = [
             SELECT Id
             FROM CustomPermission
             WHERE DeveloperName = 'Bypass_Case_Automation'
             LIMIT 1
         ];
-        insert new SetupEntityAccess(
-            ParentId = ps.Id,
-            SetupEntityId = bypass.Id
-        );
-        insert new PermissionSetAssignment(
-            AssigneeId = userId,
-            PermissionSetId = ps.Id
-        );
+        // Setup records must be inserted in their own runAs context (see above)
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            PermissionSet ps = new PermissionSet(
+                Name = 'Test_Bypass_' +
+                    String.valueOf(Datetime.now().getTime()),
+                Label = 'Test Bypass'
+            );
+            insert ps;
+            insert new SetupEntityAccess(
+                ParentId = ps.Id,
+                SetupEntityId = bypass.Id
+            );
+            insert new PermissionSetAssignment(
+                AssigneeId = userId,
+                PermissionSetId = ps.Id
+            );
+        }
     }
 
     /**
