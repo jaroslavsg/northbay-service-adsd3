@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
+        <fullName>Case_Close_AI_Unavailable</fullName>
+        <categories>NB3 case close</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Close AI Unavailable</shortDescription>
+        <value>AI was not available, so the draft article uses your resolution notes. Edit it before it is published.</value>
+    </labels>
+    <labels>
         <fullName>Case_AI_Category</fullName>
         <categories>NB3 case page</categories>
         <language>en_US</language>

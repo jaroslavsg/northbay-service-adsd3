@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Creates a Draft FAQ article from the case and the resolution notes; AI writes it when available (KnowledgeDraftService).</description>
+        <name>Create_Draft_Article</name>
+        <label>Create Draft Article</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>KnowledgeDraftService</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Update_Case</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Problem_Screen</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>caseId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>resolutionNotes</name>
+            <value>
+                <elementReference>Resolution_Notes</elementReference>
+            </value>
+        </inputParameters>
+        <outputParameters>
+            <assignToReference>varDraftArticleId</assignToReference>
+            <name>draftArticleId</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>varAiUsed</assignToReference>
+            <name>aiUsed</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>varDraftMessage</assignToReference>
+            <name>message</name>
+        </outputParameters>
+    </actionCalls>
+    <actionCalls>
+        <description>Sends the phase 1 Case Closed email (template Case_Closed) to the case contact and logs it on the case.</description>
+        <name>Send_Case_Closed_Email</name>
+        <label>Send Case Closed Email</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>Done_Screen</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Email_Problem_Screen</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailTemplateId</name>
+            <value>
+                <elementReference>Get_Case_Closed_Template.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recipientId</name>
+            <value>
+                <elementReference>Get_Case.ContactId</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>relatedRecordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>logEmailOnSend</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <description>Collects the IDs of the articles attached to the case.</description>
+        <name>Add_Attached_Article_Id</name>
+        <label>Add Attached Article Id</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>colAttachedArticleIds</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_Attached_Articles.KnowledgeArticleId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Attached_Articles</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Counts the attached articles found, to show the right text on the Knowledge screen.</description>
+        <name>Count_Attached_Articles</name>
+        <label>Count Attached Articles</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varAttachedCount</assignToReference>
+            <operator>AssignCount</operator>
+            <value>
+                <elementReference>Get_Attached_Article_Titles</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Knowledge_Screen</targetReference>
+        </connector>
+    </assignments>
+    <choices>
+        <description>Answer No.</description>
+        <name>No_Choice</name>
+        <choiceText>No</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>No</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <description>Answer Yes.</description>
+        <name>Yes_Choice</name>
+        <choiceText>Yes</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Yes</stringValue>
+        </value>
+    </choices>
+    <decisions>
+        <description>Stops when the case is already closed.</description>
+        <name>Is_Case_Closed</name>
+        <label>Is Case Closed?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Review_Screen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Open</defaultConnectorLabel>
+        <rules>
+            <name>Case_Already_Closed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Case.IsClosed</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Already_Closed_Screen</targetReference>
+            </connector>
+            <label>Already Closed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Creates a draft article only when no article solved the case and the agent wants to capture one.</description>
+        <name>Capture_Knowledge</name>
+        <label>Capture Knowledge?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Update_Case</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No New Article</defaultConnectorLabel>
+        <rules>
+            <name>Capture_New_Article</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Article_Solved</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>No</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Capture_New</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Yes</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Draft_Article</targetReference>
+            </connector>
+            <label>Capture New Article</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Sends the Case Closed email when the agent asked for it and the case has a contact.</description>
+        <name>Send_Email_Decision</name>
+        <label>Send Email?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Done_Screen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Email</defaultConnectorLabel>
+        <rules>
+            <name>Send_Email</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Send_Closed_Email</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case.ContactId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Case_Closed_Template</targetReference>
+            </connector>
+            <label>Send Email</label>
+        </rules>
+    </decisions>
+    <description>Guided close wizard for service agents (NB3-16): review the AI summary, enter Resolution Code and Resolution Notes, say whether an article solved the case or capture a new Draft FAQ article (written by AI), close the case and optionally send the Case Closed email. Started from the Close Case (Guided) action.</description>
+    <dynamicChoiceSets>
+        <description>Published articles attached to the case.</description>
+        <name>Attached_Article_Choices</name>
+        <collectionReference>Get_Attached_Article_Titles</collectionReference>
+        <dataType>String</dataType>
+        <displayField>Title</displayField>
+        <object>Knowledge__kav</object>
+        <valueField>Id</valueField>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <description>Values of Case Resolution Code (phase 1 picklist).</description>
+        <name>Resolution_Code_Choices</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+        <object xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+        <picklistField>Resolution_Code__c</picklistField>
+        <picklistObject>Case</picklistObject>
+    </dynamicChoiceSets>
+    <environments>Default</environments>
+    <formulas>
+        <description>True when the case has a contact to email.</description>
+        <name>fxHasContact</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISBLANK({!Get_Case.ContactId}))</expression>
+    </formulas>
+    <formulas>
+        <description>Link to the draft article created by the wizard.</description>
+        <name>fxDraftArticleUrl</name>
+        <dataType>String</dataType>
+        <expression>&quot;/lightning/r/Knowledge__kav/&quot; &amp; {!varDraftArticleId} &amp; &quot;/view&quot;</expression>
+    </formulas>
+    <interviewLabel>Case - Close Guided {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case - Close Guided</label>
+    <loops>
+        <description>Goes through the articles attached to the case.</description>
+        <name>Loop_Attached_Articles</name>
+        <label>Loop Attached Articles</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Get_Attached_Articles</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Add_Attached_Article_Id</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Get_Attached_Article_Titles</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <description>Articles attached to the case.</description>
+        <name>Get_Attached_Articles</name>
+        <label>Get Attached Articles</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_Attached_Articles</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CaseId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>CaseArticle</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>KnowledgeArticleId</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Titles of the published versions of the attached articles (standard fields only).</description>
+        <name>Get_Attached_Article_Titles</name>
+        <label>Get Attached Article Titles</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Count_Attached_Articles</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>KnowledgeArticleId</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>colAttachedArticleIds</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>PublishStatus</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Online</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Language</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>en_US</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Knowledge__kav</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Title</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>The case the wizard was started from.</description>
+        <name>Get_Case</name>
+        <label>Get Case</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_Case_Closed</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Subject</queriedFields>
+        <queriedFields>AI_Summary__c</queriedFields>
+        <queriedFields>ContactId</queriedFields>
+        <queriedFields>IsClosed</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Phase 1 Case Closed email template, found by its API name.</description>
+        <name>Get_Case_Closed_Template</name>
+        <label>Get Case Closed Template</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Send_Case_Closed_Email</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Email_Problem_Screen</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Case_Closed</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>EmailTemplate</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Closes the case with the Resolution Code and Resolution Notes.</description>
+        <name>Update_Case</name>
+        <label>Update Case</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Send_Email_Decision</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Problem_Screen</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Resolution_Code__c</field>
+            <value>
+                <elementReference>Resolution_Code</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Resolution_Notes__c</field>
+            <value>
+                <elementReference>Resolution_Notes</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Closed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <screens>
+        <description>Shown when the case is already closed.</description>
+        <name>Already_Closed_Screen</name>
+        <label>Already Closed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Already_Closed_Text</name>
+            <fieldText>&lt;p&gt;This case is already closed.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <description>Confirmation; links to the draft article when one was created.</description>
+        <name>Done_Screen</name>
+        <label>Done</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Done_Text</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;The case is closed.&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Draft_Article_Text</name>
+            <fieldText>&lt;p&gt;A draft knowledge article was created: &lt;a href=&quot;{!fxDraftArticleUrl}&quot; target=&quot;_blank&quot;&gt;open the draft&lt;/a&gt;. The team lead reviews and publishes it.&lt;/p&gt;&lt;p&gt;{!varDraftMessage}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>varDraftArticleId</leftValueReference>
+                    <operator>IsNull</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <description>Shown when the case was closed but the Case Closed email could not be sent.</description>
+        <name>Email_Problem_Screen</name>
+        <label>Email Problem</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Email_Problem_Text</name>
+            <fieldText>&lt;p&gt;The case is closed, but the Case Closed email could not be sent. Send it from the case with the Email action.&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <description>Asks whether an article solved the case, offers to capture a new article and to send the Case Closed email.</description>
+        <name>Knowledge_Screen</name>
+        <label>Knowledge</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Capture_Knowledge</targetReference>
+        </connector>
+        <fields>
+            <name>Article_Solved</name>
+            <choiceReferences>Yes_Choice</choiceReferences>
+            <choiceReferences>No_Choice</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Did a knowledge article solve this case?</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Solved_Article</name>
+            <choiceReferences>Attached_Article_Choices</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Which attached article?</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Article_Solved</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Yes</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>varAttachedCount</leftValueReference>
+                    <operator>GreaterThan</operator>
+                    <rightValue>
+                        <numberValue>0.0</numberValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>No_Attached_Article_Text</name>
+            <fieldText>&lt;p&gt;No article is attached to this case yet. Attach the article from Suggested articles on the case page next time, so others can see what solved the case.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Article_Solved</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Yes</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>varAttachedCount</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <numberValue>0.0</numberValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Capture_New</name>
+            <choiceReferences>Yes_Choice</choiceReferences>
+            <choiceReferences>No_Choice</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Capture this answer as a new knowledge article? AI writes a draft from the case and your notes; the team lead reviews it before it is published.</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Article_Solved</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>No</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Send_Closed_Email</name>
+            <dataType>Boolean</dataType>
+            <defaultValue>
+                <elementReference>fxHasContact</elementReference>
+            </defaultValue>
+            <fieldText>Send the Case Closed email to the customer</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>fxHasContact</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <nextOrFinishButtonLabel>Close Case</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <description>Shown when the case could not be closed or the draft could not be created.</description>
+        <name>Problem_Screen</name>
+        <label>Problem</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Problem_Text</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;The case was not closed.&lt;/strong&gt; Go back to fix the problem, or close the wizard and try again.&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <description>Shows the AI summary and asks for the Resolution Code and Resolution Notes.</description>
+        <name>Review_Screen</name>
+        <label>Review</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Get_Attached_Articles</targetReference>
+        </connector>
+        <fields>
+            <name>Summary_Text</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;{!Get_Case.Subject}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68);&quot;&gt;AI summary: {!Get_Case.AI_Summary__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Resolution_Code</name>
+            <choiceReferences>Resolution_Code_Choices</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Resolution Code</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <helpText>&lt;p&gt;How the case was resolved. Required to close a case.&lt;/p&gt;</helpText>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Resolution_Notes</name>
+            <dataType>String</dataType>
+            <fieldText>Resolution Notes</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <helpText>&lt;p&gt;What you did to solve the request, in a few sentences. Used for the draft article if you capture one.&lt;/p&gt;</helpText>
+            <isRequired>true</isRequired>
+        </fields>
+        <nextOrFinishButtonLabel>Next</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Case</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>IDs of the articles attached to the case.</description>
+        <name>colAttachedArticleIds</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Case ID passed in by the Close Case (Guided) action.</description>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>True when AI wrote the draft article.</description>
+        <name>varAiUsed</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+    <variables>
+        <description>Number of published articles attached to the case.</description>
+        <name>varAttachedCount</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <description>ID of the draft article created by the wizard.</description>
+        <name>varDraftArticleId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Message from the draft service, for example when AI was not available.</description>
+        <name>varDraftMessage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>
