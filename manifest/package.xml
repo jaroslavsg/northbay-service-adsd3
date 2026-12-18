@@ -17,6 +17,8 @@
         <members>CaseTriageServiceTest</members>
         <members>CaseTriggerHandler</members>
         <members>CaseTriggerHandlerTest</members>
+        <members>KnowledgeDraftService</members>
+        <members>KnowledgeDraftServiceTest</members>
         <members>KnowledgeSuggestionService</members>
         <members>KnowledgeSuggestionServiceTest</members>
         <members>PromptTemplateGateway</members>
@@ -45,6 +47,7 @@
         <members>Case.Is_Customer_Match_Needed__c</members>
         <members>Case.Legacy_Case_Number__c</members>
         <members>Case.Resolution_Code__c</members>
+        <members>Case.Resolution_Notes__c</members>
         <members>Contact.VIP__c</members>
         <members>Knowledge__kav.Answer__c</members>
         <members>Knowledge__kav.Category__c</members>
@@ -75,12 +78,14 @@
         <name>FlexiPage</name>
     </types>
     <types>
+        <members>Case_Close_Guided</members>
         <members>Case_Set_VIP_Priority</members>
         <name>Flow</name>
     </types>
     <types>
         <members>Case_Reply_Draft</members>
         <members>Case_Triage</members>
+        <members>Knowledge_Article_Draft</members>
         <name>GenAiPromptTemplate</name>
     </types>
     <types>
@@ -119,6 +124,7 @@
         <name>Queue</name>
     </types>
     <types>
+        <members>Case.Close_Case_Guided</members>
         <members>Case.Reply_With_AI_Draft</members>
         <name>QuickAction</name>
     </types>

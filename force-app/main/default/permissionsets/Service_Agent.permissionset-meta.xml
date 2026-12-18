@@ -5,6 +5,10 @@
         <apexClass>CaseAssistController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>KnowledgeDraftService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <fieldPermissions>
         <editable>false</editable>
         <field>Account.Customer_Number__c</field>
@@ -66,6 +70,11 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>true</editable>
+        <field>Case.Resolution_Notes__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>false</editable>
         <field>Knowledge__kav.Answer__c</field>
         <readable>true</readable>
@@ -85,6 +94,10 @@
         <field>Knowledge__kav.Source_Case__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>Case_Close_Guided</flow>
+    </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Service Agent</label>
     <objectPermissions>

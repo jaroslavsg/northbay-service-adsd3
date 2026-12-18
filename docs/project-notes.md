@@ -11,7 +11,7 @@ Northbay customer service org. Customers are individuals and are stored as Perso
 | Person account field | Created on Contact, used on the person account with `__pc` | `VIP__c` → `Account.VIP__pc` |
 | Load key field | Name of the key in the old helpdesk, External ID + Unique | `Account.Customer_Number__c`, `Case.Legacy_Case_Number__c` |
 | Validation rule | What it enforces | `Resolution_Code_Required` |
-| Flow | `Object_Action_Detail`, label `Object - Action Detail` | `Case_Set_VIP_Priority` |
+| Flow | `Object_Action_Detail`, label `Object - Action Detail` | `Case_Set_VIP_Priority`, `Case_Close_Guided` |
 | Apex trigger / handler / test | `ObjectTrigger`, `ObjectTriggerHandler`, `ClassTest` | `CaseTrigger`, `CaseTriggerHandler`, `CaseTriggerHandlerTest` |
 | Permission set | Role | `Service_Agent` |
 | Custom permission | What it allows | `Bypass_Case_Automation` |
@@ -39,7 +39,7 @@ Northbay customer service org. Customers are individuals and are stored as Perso
 - **VIP customers.** Customers are flagged VIP on the person account. The before-save Flow `Case_Set_VIP_Priority` sets Priority to High when a case is created for a VIP customer.
 - **First response.** `CaseTrigger` sets First Response Due when a case is created: High priority 4 hours, Medium 8 hours, Low 24 hours.
 - **Knowledge.** Lightning Knowledge with record types FAQ (default) and How To, fields Answer, Category (global value set `Service_Category`, same as AI Category on Case), Source Case and AI Generated on the Knowledge layout. Agents read articles through `Service_Agent`; the team lead writes and publishes with `Knowledge_Manager` and the Knowledge User flag. Starter articles: `scripts/seed-knowledge.sh` (NB3-14).
-- **Closing.** A case can't be closed without a Resolution Code. The team sends the customer the Case Closed email.
+- **Closing.** A case can't be closed without a Resolution Code. Agents close cases with the action Close Case (Guided), which starts the Screen Flow `Case_Close_Guided`: Resolution Code and Resolution Notes, whether an attached article solved the case, optional capture of a Draft FAQ article written by AI (`KnowledgeDraftService`, prompt template `Knowledge_Article_Draft`), then Status Closed and the Case Closed email. The standard close and email actions still work (NB3-16).
 - **Case screen.** The team works cases in Lightning Experience on the record page `Case_Record_Page` (header and three columns): the customer panel (`caseCustomerPanel`) on the left; highlights, feed, details (Case page layout) and related lists in the centre; AI insights (`caseAiInsights`), suggested articles (`caseKnowledgeSuggestions`) and the AI reply draft (`caseReplyDraft`) on the right. The components use `CaseAssistController`, `KnowledgeSuggestionService` and the prompt template `Case_Reply_Draft`; all text shown comes from Custom Labels. The action Reply with AI Draft opens the email composer; `CaseEmailDefaultsHandler` (Email Action default handler in Support Settings) puts the draft into the body. Nothing is sent without the agent (NB3-15).
 - **Access.** Service users have the Standard User profile and get Case and Account access from the `Service_Agent` permission set. They are members of both queues. The custom permission `Bypass_Case_Automation` lets data load users skip the phase 2 case automation.
 - **History.** Customers and their closed cases were moved over from the old helpdesk; `Customer_Number__c` and `Legacy_Case_Number__c` keep the old keys. See the README for loading them into a new org.
