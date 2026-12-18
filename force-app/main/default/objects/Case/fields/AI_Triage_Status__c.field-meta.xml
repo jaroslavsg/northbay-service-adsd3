@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AI_Triage_Status__c</fullName>
+    <description>State of AI triage for the case (NB3-13): Pending when the case is created, Completed when the AI result is saved, Failed when AI could not classify the case (see AI Triage Error). Set by automation only.</description>
+    <inlineHelpText>Pending: AI is still working. Completed: AI fields are filled. Failed: AI could not classify the case; use Re-run AI or classify it yourself.</inlineHelpText>
+    <label>AI Triage Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pending</fullName>
+                <default>false</default>
+                <label>Pending</label>
+            </value>
+            <value>
+                <fullName>Completed</fullName>
+                <default>false</default>
+                <label>Completed</label>
+            </value>
+            <value>
+                <fullName>Failed</fullName>
+                <default>false</default>
+                <label>Failed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

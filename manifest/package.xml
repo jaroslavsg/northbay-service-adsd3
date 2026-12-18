@@ -1,10 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
+        <members>AiGateway</members>
+        <members>AiGatewayException</members>
+        <members>AiGateways</members>
+        <members>AiGatewayStub</members>
         <members>CaseCustomerMatchService</members>
         <members>CaseCustomerMatchServiceTest</members>
+        <members>CaseTriageQueueable</members>
+        <members>CaseTriageQueueableTest</members>
+        <members>CaseTriageService</members>
+        <members>CaseTriageServiceTest</members>
         <members>CaseTriggerHandler</members>
         <members>CaseTriggerHandlerTest</members>
+        <members>PromptTemplateGateway</members>
+        <members>PromptTemplateGatewayTest</members>
         <members>TestDataFactory</members>
         <name>ApexClass</name>
     </types>
@@ -18,6 +28,12 @@
     </types>
     <types>
         <members>Account.Customer_Number__c</members>
+        <members>Case.AI_Category__c</members>
+        <members>Case.AI_Sentiment__c</members>
+        <members>Case.AI_Summary__c</members>
+        <members>Case.AI_Triage_Error__c</members>
+        <members>Case.AI_Triage_Status__c</members>
+        <members>Case.AI_Triaged_On__c</members>
         <members>Case.First_Response_Due__c</members>
         <members>Case.Is_Customer_Match_Needed__c</members>
         <members>Case.Legacy_Case_Number__c</members>
@@ -48,9 +64,21 @@
         <name>Flow</name>
     </types>
     <types>
+        <members>Case_Triage</members>
+        <name>GenAiPromptTemplate</name>
+    </types>
+    <types>
+        <members>Service_Category</members>
+        <name>GlobalValueSet</name>
+    </types>
+    <types>
         <members>Case-Case Layout</members>
         <members>PersonAccount-Person Account Layout</members>
         <name>Layout</name>
+    </types>
+    <types>
+        <members>Case.AI_Triage_Failed</members>
+        <name>ListView</name>
     </types>
     <types>
         <members>Service_Agent</members>

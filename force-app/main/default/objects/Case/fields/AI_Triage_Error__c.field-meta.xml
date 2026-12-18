@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AI_Triage_Error__c</fullName>
+    <description>Last error from AI triage (NB3-13), blank when triage succeeded. Kept on the case instead of a logging object (ADR-NB3-01). Set by automation only.</description>
+    <inlineHelpText>Why AI could not classify this case. Blank when the last run succeeded.</inlineHelpText>
+    <label>AI Triage Error</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
